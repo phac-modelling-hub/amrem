@@ -291,6 +291,11 @@ simulate_fit_unit <- function(i, obj, priors, data) {
   # Simulate with ith prior value
   sim = amrem::simulate(obj)
   sim$idx = i 
+  
+  if(0){ # DEBUG
+    ggplot(sim, aes(x=date, y = testpos_1)) + geom_line()
+  }
+  
   return(sim)
 }
 
@@ -411,6 +416,8 @@ fit <- function(obj, prms.fit, data) {
   check_data_fit(data)
   check_data_fit_date(data, obj)
   
+  print_model_prms(obj$prms)
+  
   # Generate prior samples
   n.priors = prms.fit$n.priors
   priors = generate_priors(
@@ -433,6 +440,9 @@ fit <- function(obj, prms.fit, data) {
   message('Data type(s) used to fit: ',
           paste(names(fit.data.type)[as.logical(fit.data.type)], 
                 collapse = ', '))
+  
+  nf = paste(names(prms.fit), collapse = '; ')
+  message(nf)
   
   snowfall::sfInit(parallel = n.cores > 1, cpus = n.cores)
   snowfall::sfExportAll()
@@ -548,8 +558,9 @@ if(0){ # --- Application example ----
   # Parameters for the fitting algorithm
   prms.fit = list(
     data.used.fit = c('testpos', 'hospadm'),
-    n.priors      = 1e3,
+    n.priors      = 3e3,
     p.accept      = 1e-2,
+    ranked.err    = TRUE,
     priors.dist = list(
       R = list(
         r1c1 = c('unif', 0.90, 2.0),
@@ -557,7 +568,7 @@ if(0){ # --- Application example ----
         r1c2 = c('unif', 0.05, 0.7),
         r2c2 = c('unif', 0.80, 1.6)
       ), 
-      fec.scale = list(c('unif', 0.01, 1)),
+      # fec.scale = list(c('unif', 0.01, 1)),
       odds.testpos = list(
         c('unif', 0.7, 2),
         c('unif', 15, 30)),
@@ -579,7 +590,7 @@ if(0){ # --- Application example ----
   
   ci = 0.90
   g.fit.traj = plot_fit_traj(fitobj = fitobj, ci = ci)
-  # g.fit.traj
+  g.fit.traj
   
   gfp = plot_fit_post(fitobj = fitobj, ci = ci,
                       true.values = model.prms)
@@ -596,7 +607,7 @@ if(0){ # --- Application example ----
   pdf(fname, width=24, height = 15)
   plot(g.fit.traj)
   plot(g.fit.post)
-    plot(g.fit.2d)
+  plot(g.fit.2d)
   plot(g.fit.err)
   dev.off()
   

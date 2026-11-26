@@ -306,3 +306,14 @@ standardize_age_groups <- function(x) {
   return(res)
 }
 
+print_model_prms <- function(model.prms) {
+  
+  message('\nModel parameters:\n(may be overwritten by fitting)')
+  
+  for(i in seq_along(model.prms)){
+    name.i = names(model.prms)[i]
+    val.i = paste(format(model.prms[[i]], digits = 2), collapse = ' ; ')
+    message('\t', name.i, ' [len=',length(model.prms[[i]]) ,'] : ', val.i)
+  }
+  message('\n(end of model parameters) ---')
+}
