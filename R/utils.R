@@ -23,7 +23,6 @@ helper_generate_gi <- function(A, gi.mean = 3, gi.var = 1, gi.max = 7) {
 #' Helper to generate a contact matrix
 #'
 #' @param A Integer. Number of age groups
-#' @param r0 
 #' @param decay 
 #' @param min 
 #' @param max 
@@ -32,12 +31,11 @@ helper_generate_gi <- function(A, gi.mean = 3, gi.var = 1, gi.max = 7) {
 #' @keywords internal
 #'
 helper_generate_R <- function(A, 
-                              r0 = 1.0, 
                               decay = 0.1, 
                               min = 0.1, max = 0.4) {
   m = matrix(data = runif(n = A^2, min = min, max = max), ncol = A)
   diag(m) <- exp(-decay * c(1:A))
-  res = r0 * m
+  res = m
   return(res)
 }
 
@@ -91,7 +89,6 @@ example_model_prms <- function() {
 
 #' Example of model parameters with flexible number of age groups.
 #'
-#' @param r0 Numeric. Global multiplier for contact matrix.
 #' @param N Numeric vector of population sizes.
 #' @param S0.prop Numeric vector of proportion of initial susceptible populations.
 #' @param h.prop Numeric vector of proportion of hospitalization rate for each age group.
@@ -103,7 +100,6 @@ example_model_prms <- function() {
 #' @examples prms = example_model_prms_ag()
 #'
 example_model_prms_ag <- function(
-    r0 = 1.3,
     N = c(0.7, 2.4, 4.7, 3.9, 2.7) * 1e6,  # ON numbers
     S0.prop = c(0.99, 0.80, 0.3, 0.3, 0.6),
     h.prop       = c(0.02, 0.01, 0.001, 0.03, 0.05),
@@ -115,14 +111,13 @@ example_model_prms_ag <- function(
 ) {
   
   if(0){ # DEBUG
-    r0 = 1.3
     N = c(0.7, 2.4, 4.7, 3.9, 2.7) * 1e6  # ON numbers
     S0.prop = c(0.99, 0.80, 0.3, 0.3, 0.6)
     h.prop       = c(0.02, 0.01, 0.001, 0.03, 0.05)
     odds.testpos = c(2, 1, 0.2, 5, 10)
     R_decay = 0.1
-    R_min = 0.1
-    R_max = 0.5
+    R_min = 0.15
+    R_max = 0.65
   }
   
   A = length(N)  # number of age groups
@@ -140,7 +135,7 @@ example_model_prms_ag <- function(
   S0 = round(N * S0.prop)
   
   # Contact matrix R0
-  R = helper_generate_R(A, r0 = r0, decay = R_decay, min = R_min, max = R_max)
+  R = helper_generate_R(A, r0 = 1, decay = R_decay, min = R_min, max = R_max)
   
   # Initial infectious population
   i0 = matrix(rep(1:gi.max, A), ncol = A)

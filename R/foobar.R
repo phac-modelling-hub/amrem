@@ -64,7 +64,6 @@ if(FALSE){
   # --- Model parameters 
   
   model.prms = example_model_prms_ag(
-    r0 = 1.7,
     N = 5e6, 
     S0.prop = 0.75,
     h.prop = 0.007, 
