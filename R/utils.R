@@ -135,7 +135,7 @@ example_model_prms_ag <- function(
   S0 = round(N * S0.prop)
   
   # Contact matrix R0
-  R = helper_generate_R(A, r0 = 1, decay = R_decay, min = R_min, max = R_max)
+  R = helper_generate_R(A, decay = R_decay, min = R_min, max = R_max)
   
   # Initial infectious population
   i0 = matrix(rep(1:gi.max, A), ncol = A)
