@@ -4,7 +4,7 @@
 \alias{helper_generate_R}
 \title{Helper to generate a contact matrix}
 \usage{
-helper_generate_R(A, r0 = 1, decay = 0.1, min = 0.1, max = 0.4)
+helper_generate_R(A, decay = 0.1, min = 0.1, max = 0.4)
 }
 \arguments{
 \item{A}{Integer. Number of age groups}

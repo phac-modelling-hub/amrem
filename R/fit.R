@@ -279,7 +279,7 @@ extract_post <- function(i, x) {
 #' @returns Dataframe of prior indices and errors.
 #' @keywords internal
 #'
-simulate_fit_unit <- function(i, obj, priors, data) {
+simulate_fit_unit <- function(i, obj, priors) {
   
   # Retrieve priors values
   priors.names = names(priors)
@@ -451,8 +451,7 @@ fit <- function(obj, prms.fit, data) {
     x      = 1:n.priors, 
     fun    = simulate_fit_unit, 
     obj    = obj, 
-    priors = priors,
-    data   = data)
+    priors = priors)
   
   snowfall::sfStop()
   

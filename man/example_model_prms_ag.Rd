@@ -5,7 +5,6 @@
 \title{Example of model parameters with flexible number of age groups.}
 \usage{
 example_model_prms_ag(
-  r0 = 1.3,
   N = c(0.7, 2.4, 4.7, 3.9, 2.7) * 1e+06,
   S0.prop = c(0.99, 0.8, 0.3, 0.3, 0.6),
   h.prop = c(0.02, 0.01, 0.001, 0.03, 0.05),
@@ -17,8 +16,6 @@ example_model_prms_ag(
 )
 }
 \arguments{
-\item{r0}{Numeric. Global multiplier for contact matrix.}
-
 \item{N}{Numeric vector of population sizes.}
 
 \item{S0.prop}{Numeric vector of proportion of initial susceptible populations.}
