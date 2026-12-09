@@ -336,8 +336,8 @@ normalize_minmax <- function(x) {
 
 #' Error function. 
 #'
-#' @param target 
-#' @param value 
+#' @param target Target value to fit.
+#' @param value Actual value simulated.
 #'
 #' @keywords internal
 #' 
@@ -381,13 +381,17 @@ calc_fit_errors <- function(data.type, data, dfsim, nag) {
     
     thejoin = dplyr::left_join(data.i, dfsim.i, by = 'date') 
     
-    err = error_fct(target = thejoin$value,
-                    value  = thejoin[[nam.sim[i] ]])
+    target = thejoin$value
+    value  = thejoin[[ nam.sim[i] ]]
+
+    err = error_fct(target = target, value  = value)
     
     tmp[[i]] = data.frame(
       time      = thejoin$date,
       idx       = thejoin$idx,
       error     = err,
+      residual  = target - value,
+      target    = target,
       data.name = nam.data[i]
     )
   }
