@@ -514,7 +514,7 @@ fit <- function(obj, prms.fit, data) {
     abline(v=n.post, col = 'blue', lwd=3)
   }
   
-  # Extract posterior distribution and trajectories
+  # Extract posterior distribution, trajectories, and errors
   post = list()
   for(a in names(priors)){
     post[[a]] = lapply(idx.post, extract_post, x = priors[[a]])
@@ -522,13 +522,19 @@ fit <- function(obj, prms.fit, data) {
   
   simpost = dfsim |> 
     dplyr::filter(idx %in% idx.post)
+ 
+  errs$is.post = (errs$idx %in% idx.post)
   
+  check.errs.post = (length(unique(errs$idx[errs$is.post])) ==  n.post)
+  if(!check.errs.post) stop('Posterior errors filter failed.')
+
   if(0){ # DEBUG
     simpost |> 
       ggplot(aes(x=date)) +
       geom_point(data = data$hospadm_2, aes(x=date, y=value))+
       geom_line(aes(y=hospadm_2, group = idx)) 
   }
+
   res = list(
     obj      = obj,
     post     = post,
@@ -540,6 +546,7 @@ fit <- function(obj, prms.fit, data) {
     errors   = errs,
     errorsTotal = errs.sorted
   )
+  
   return(res)
 }
 
