@@ -18,9 +18,10 @@ if(FALSE){
     devtools::test()
     devtools::load_all()
     devtools::install()
-    
+    devtools::document() 
+
     install.packages(
-      "path/to/package.tar.gz", 
+      "../amrem_0.11.6.tar.gz", 
       repos = NULL, 
       type = "source", 
        INSTALL_opts = c("--no-multiarch"))
@@ -105,6 +106,10 @@ if(FALSE){
   g.fit.traj = plot_fit_traj(fitobj = fitobj, ci = ci)
   g.fit.traj
   
+  format(object.size(fitobj), units = 'MB')
+  format(object.size(g.fit.traj), units = 'MB')
+
+
   gfp = plot_fit_post(fitobj = fitobj, ci = ci)
   
   g.fit.post = patchwork::wrap_plots(gfp, nrow = 2)
@@ -114,6 +119,10 @@ if(FALSE){
   
   gerr = plot_fit_errors(fitobj)
   g.fit.err = patchwork::wrap_plots(gerr)
+
+  errs = fitobj$errors
+  unique(errs$idx[errs$is.post])
+
   
   fname = paste0('amrem-plot-fit-',reem::timestamp_short(), '.pdf')
   
