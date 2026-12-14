@@ -6,6 +6,11 @@
 \usage{
 error_fct(target, value)
 }
+\arguments{
+\item{target}{Target value to fit.}
+
+\item{value}{Actual value simulated.}
+}
 \description{
 Error function.
 }

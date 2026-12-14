@@ -14,11 +14,11 @@ if(FALSE){
  
   
   if(0){
-    devtools::build(vignette = FALSE)
+    devtools::document()
+    devtools::load_all(recompile = TRUE)
     devtools::test()
-    devtools::load_all()
-    devtools::install()
-    devtools::document() 
+    # devtools::build(vignette = FALSE)
+    devtools::install()  # Use load_all() for dev work to avoid Rtools PATH issues 
 
     install.packages(
       "../amrem_0.11.6.tar.gz", 

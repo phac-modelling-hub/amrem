@@ -169,3 +169,33 @@ for(j in 1:nag){
   }
 
 })
+
+test_that('i0.exp specifications',{
+  
+  prms0 = example_model_prms()
+  
+  prms = prms0
+  prms$i0 <- NULL
+  prms[['i0.exp']] <- 4  #  1e-4
+  obj = create(prms)
+  i0 = obj$prms[['i0']]
+  
+  nag = get_nag(obj)
+
+# Check translation `i0.exp` to `i0` is correct
+  for(j in 1:nag){
+    expect_equal(i0[1,j], round(prms$N[j] * 10^(-prms$i0.exp)))
+    expect_all_equal(i0[,nag], expected = i0[1,nag])
+  }
+  
+  sim = simulate(obj)
+
+  # Check that the first `L` rows of the incidence 
+  # match the initial conditions
+for(j in 1:nag){
+  expect_equal(
+    object = sim[[paste0('inc_',j)]][1:nrow(i0)], 
+    expected = i0[1:nrow(i0),j])
+  }
+
+})

@@ -56,15 +56,16 @@ check_prms_create <- function(prms) {
 check_prms_create_i0 <- function(prms) {
   has.i0      = 'i0' %in% names(prms)
   has.i0.prop = 'i0.prop' %in% names(prms)
+  has.i0.exp  = 'i0.exp' %in% names(prms)
 
-  if(has.i0 & has.i0.prop){
+  if(has.i0 + has.i0.prop + has.i0.exp > 1){
     stop('Model parameters inconsistency: ',
-         'choose to specify either `i0` or `i0.prop` but not both.')
+         'choose to specify either `i0`, `i0.prop`, or `i0.exp` but not more than one.')
   }
 
-  if(!has.i0.prop & !has.i0){
+  if(has.i0 + has.i0.prop + has.i0.exp == 0){
     stop('Model parameters inconsistency: ',
-         'must specify either `i0` or `i0.prop`.')
+         'must specify either `i0`, `i0.prop`, or `i0.exp`.')
   }
 
   if(has.i0){
@@ -83,12 +84,19 @@ check_prms_create_i0 <- function(prms) {
          ' (currently ncol(i0)=', ncol(prms$i0),')')
   }
 
-if(has.i0.prop){
-  chk = is.numeric(prms$i0.prop)
-  if(!chk) stop('Parameter `i0.prop` must be a numeric value between 0 and 1.')
-  if(any(prms$i0.prop <= 0 | prms$i0.prop >= 1)) 
-    stop('Parameter `i0.prop` must be a numeric value between 0 and 1.')
-}
+  if(has.i0.prop){
+    chk = is.numeric(prms$i0.prop)
+    if(!chk) stop('Parameter `i0.prop` must be a numeric value between 0 and 1.')
+    if(any(prms$i0.prop <= 0 | prms$i0.prop >= 1)) 
+      stop('Parameter `i0.prop` must be a numeric value between 0 and 1.')
+  }
+
+  if(has.i0.exp){
+    chk = is.numeric(prms$i0.exp)
+    if(!chk) stop('Parameter `i0.exp` must be a numeric value.')
+    if(any(prms$i0.exp <= 0)) 
+      stop('Parameter `i0.exp` must be a positive numeric value.')
+  }
 }
 
 
@@ -229,8 +237,13 @@ check_prms_S0 <- function(prms) {
 check_prms_i0 <- function(prms) {
   if('i0.prop' %in% names(prms)) 
     prms = translate_i0prop_to_i0(prms)
+  
+  if('i0.exp' %in% names(prms)) 
+    prms = translate_i0exp_to_i0(prms)
+
   if(!'i0' %in% names(prms))
-    stop('Model parameter `i0` or `i0.prop` missing.')
+    stop('Model parameter `i0`, `i0.prop`, or `i0.exp` missing.')
+  
   return(prms)
 }
 
