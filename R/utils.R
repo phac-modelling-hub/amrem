@@ -248,6 +248,7 @@ get_param_vector_type <- function() {
     'S0',
     'S0.prop',
     'i0.prop',
+    'i0.exp',
     'odds.testpos',
     'h.prop',
     'fec.scale'

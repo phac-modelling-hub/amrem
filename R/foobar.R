@@ -87,7 +87,8 @@ if(FALSE){
     ranked.err    = TRUE,
     priors.dist = list(
       # fec.scale    = list(c('exp', 200)),
-      i0.prop       = list(c('unif', 1e-5, 0.10)),
+      # i0.prop       = list(c('unif', 1e-5, 0.10)),
+      i0.exp        = list(c('unif', 2, 6)),
       R            = list(c('unif', 1.00, 5.0)),
       alpha        = list(c('unif', 0, 4)),
       S0.prop      = list(c('unif', 0.3, 0.99)),
